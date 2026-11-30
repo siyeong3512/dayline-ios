@@ -199,7 +199,7 @@ enum Tab: String, CaseIterable, Identifiable {
     var icon: String {
         switch self {
         case .home: return "house.fill"
-        case .activity: return "sparkles"
+        case .activity: return "play.rectangle.fill"
         case .timetable: return "tablecells.fill"
         case .calendar: return "calendar"
         case .settings: return "gearshape.fill"
