@@ -338,17 +338,19 @@ struct Secret<Content: View>: View {
     @ViewBuilder let content: () -> Content
 
     var body: some View {
-        Group {
-            if redaction.contains(.privacy) || dimmed {
+        let hide = redaction.contains(.privacy) || dimmed
+        // 글을 지우지 않고 투명하게만 해서 자리를 그대로 둔다 (지우면 카드 높이가 줄어 위아래에 검은 띠가 생긴다)
+        ZStack(alignment: .leading) {
+            content()
+                .privacySensitive()
+                .opacity(hide ? 0 : 1)
+            if hide {
                 Text("···")
                     .font(.system(size: 15, weight: .heavy))
                     .foregroundStyle(CardStyle.sub)
                     .unredacted()
-            } else {
-                content()
             }
         }
-        .privacySensitive()
     }
 }
 
