@@ -21,6 +21,12 @@ enum AIWriter {
         var cardUrgent: [String] = []
         var made = Date()
 
+        var total: Int {
+            let notif: Int = early.count + soon.count + urgent.count
+            let cards: Int = cardEarly.count + cardSoon.count + cardUrgent.count
+            return notif + cards
+        }
+
         func lines(stage: Int, card: Bool) -> [String] {
             switch (stage, card) {
             case (0, false): return early
@@ -113,7 +119,7 @@ enum AIWriter {
                 let p = try await generate(t)
                 pools[k] = p
                 changed = true
-                lastMessage = "\(Day.format(Date(), "MMMdEjm")) · ‘\(t.name)’ 새 문장 \(p.early.count + p.soon.count + p.urgent.count + p.cardEarly.count + p.cardSoon.count + p.cardUrgent.count)개"
+                lastMessage = "\(Day.format(Date(), "MMMdEjm")) · ‘\(t.name)’ 새 문장 \(p.total)개"
             } catch {
                 lastMessage = (error as? LocalizedError)?.errorDescription ?? error.localizedDescription
             }
@@ -147,20 +153,28 @@ enum AIWriter {
                           cardEarly: t.cardEarly, cardSoon: t.cardSoon, cardUrgent: t.cardUrgent)
         let exJSON = String(data: (try? JSONEncoder().encode(ex)) ?? Data(), encoding: .utf8) ?? "{}"
 
-        let arr: [String: Any] = ["type": "array", "items": ["type": "string"]]
+        // JSON 본문은 단계별로 타입을 적어 둔다 (섞인 딕셔너리 리터럴은 컴파일러가 추론하지 못함)
+        let item: [String: Any] = ["type": "string"]
+        let arr: [String: Any] = ["type": "array", "items": item]
         let fields = ["early", "soon", "urgent", "cardEarly", "cardSoon", "cardUrgent"]
+        var props: [String: Any] = [:]
+        for f in fields { props[f] = arr }
         let schema: [String: Any] = [
             "type": "object",
-            "properties": Dictionary(uniqueKeysWithValues: fields.map { ($0, arr) }),
+            "properties": props,
             "required": fields,
             "additionalProperties": false
         ]
+        let format: [String: Any] = ["type": "json_schema", "schema": schema]
+        let outputConfig: [String: Any] = ["effort": "low", "format": format]
+        let prompt = "말투 예시(JSON):\n" + exJSON + "\n\n이 말투로 새 문장을 만들어 줘."
+        let message: [String: Any] = ["role": "user", "content": prompt]
         let body: [String: Any] = [
             "model": model.rawValue,
             "max_tokens": 8000,
             "system": system,
-            "output_config": ["effort": "low", "format": ["type": "json_schema", "schema": schema]],
-            "messages": [["role": "user", "content": "말투 예시(JSON):\n\(exJSON)\n\n이 말투로 새 문장을 만들어 줘."]]
+            "output_config": outputConfig,
+            "messages": [message]
         ]
 
         var req = URLRequest(url: URL(string: "https://api.anthropic.com/v1/messages")!)
