@@ -52,16 +52,26 @@ extension View {
     }
 }
 
+/// 화면별 글씨 배율 (메인 화면 박스는 조금 작게)
+private struct TextScaleKey: EnvironmentKey { static let defaultValue: CGFloat = 1 }
+extension EnvironmentValues {
+    var textScale: CGFloat {
+        get { self[TextScaleKey.self] }
+        set { self[TextScaleKey.self] = newValue }
+    }
+}
+
 struct SectionHeader: View {
     let title: String
     var trailing: String?
 
+    @Environment(\.textScale) private var k
     var body: some View {
         HStack(alignment: .center) {
-            Text(title).font(.system(size: 18.5, weight: .bold)).foregroundStyle(Theme.text)
+            Text(title).font(.system(size: 18.5 * k, weight: .bold)).foregroundStyle(Theme.text)
             Spacer()
             if let trailing {
-                Text(trailing).font(.system(size: 14.5, weight: .medium)).foregroundStyle(Theme.faint)
+                Text(trailing).font(.system(size: 14.5 * k, weight: .medium)).foregroundStyle(Theme.faint)
             }
         }
     }
@@ -72,10 +82,11 @@ struct SoftButton: View {
     let title: String
     let action: () -> Void
 
+    @Environment(\.textScale) private var k
     var body: some View {
         Button(action: action) {
             Text(title)
-                .font(.system(size: 14.5, weight: .semibold))
+                .font(.system(size: 14.5 * k, weight: .semibold))
                 .foregroundStyle(Theme.accentStrong)
                 .padding(.horizontal, 16)
                 .frame(height: 36)
@@ -103,6 +114,7 @@ struct IconBadge: View {
     let fg: Color
     var size: CGFloat = 42
 
+    @Environment(\.textScale) private var k
     var body: some View {
         ZStack {
             Circle().fill(bg)
@@ -110,7 +122,7 @@ struct IconBadge: View {
                 Image(systemName: systemImage).font(.system(size: size * 0.42, weight: .semibold))
             } else if let text {
                 Text(text)
-                    .font(.system(size: text.count > 2 ? 12.5 : 15, weight: .bold))
+                    .font(.system(size: (text.count > 2 ? 12.5 : 15) * k, weight: .bold))
                     .minimumScaleFactor(0.7)
                     .lineLimit(1)
                     .padding(.horizontal, 4)
@@ -131,13 +143,14 @@ struct ListRow<Trailing: View>: View {
     var strike = false
     @ViewBuilder var trailing: Trailing
 
+    @Environment(\.textScale) private var k
     var body: some View {
         HStack(spacing: 12) {
             badge
             VStack(alignment: .leading, spacing: 4) {
-                Text(meta).font(.system(size: 13.5)).foregroundStyle(Theme.faint).lineLimit(1)
+                Text(meta).font(.system(size: 13.5 * k)).foregroundStyle(Theme.faint).lineLimit(1)
                 Text(title)
-                    .font(.system(size: 16.5, weight: .semibold))
+                    .font(.system(size: 16.5 * k, weight: .semibold))
                     .foregroundStyle(titleColor)
                     .strikethrough(strike, color: Theme.faint)
                     .lineLimit(2)
@@ -160,9 +173,10 @@ struct Chevron: View {
 
 struct EmptyNote: View {
     let text: String
+    @Environment(\.textScale) private var k
     var body: some View {
         Text(text)
-            .font(.system(size: 14.5))
+            .font(.system(size: 14.5 * k))
             .foregroundStyle(Theme.faint)
             .padding(.vertical, 12)
     }

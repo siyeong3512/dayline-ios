@@ -2,6 +2,8 @@ import SwiftUI
 
 struct HomeView: View {
     @EnvironmentObject var store: Store
+    /// 메인 화면 박스 글씨 배율
+    private let k: CGFloat = 0.9
     @Binding var sheet: EditorSheet?
 
     var body: some View {
@@ -18,6 +20,7 @@ struct HomeView: View {
                 todaySection(key, now: context.date)
                     .card()
             }
+            .environment(\.textScale, k)
         }
     }
 
@@ -30,9 +33,9 @@ struct HomeView: View {
                 IconBadge(systemImage: "clock.fill", bg: Theme.accentSoft, fg: Theme.accent, size: 46)
                 VStack(alignment: .leading, spacing: 4) {
                     Text(TimeText.until(next.when, from: now) + (next.item.place.isEmpty ? "" : " · " + next.item.place))
-                        .font(.system(size: 13.5)).foregroundStyle(Theme.faint)
+                        .font(.system(size: 13.5 * k)).foregroundStyle(Theme.faint)
                     Text(next.item.title)
-                        .font(.system(size: 19.5, weight: .bold)).foregroundStyle(Theme.text)
+                        .font(.system(size: 19.5 * k, weight: .bold)).foregroundStyle(Theme.text)
                         .lineLimit(1)
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)
@@ -42,8 +45,8 @@ struct HomeView: View {
             HStack(spacing: 12) {
                 IconBadge(systemImage: "sun.max.fill", bg: Theme.pill, fg: Theme.faint, size: 46)
                 VStack(alignment: .leading, spacing: 4) {
-                    Text("다가오는 일정").font(.system(size: 13.5)).foregroundStyle(Theme.faint)
-                    Text("여유로운 하루예요").font(.system(size: 19.5, weight: .bold)).foregroundStyle(Theme.text)
+                    Text("다가오는 일정").font(.system(size: 13.5 * k)).foregroundStyle(Theme.faint)
+                    Text("여유로운 하루예요").font(.system(size: 19.5 * k, weight: .bold)).foregroundStyle(Theme.text)
                 }
             }
         }
@@ -100,7 +103,7 @@ struct HomeView: View {
                                 titleColor: Day.at(key, x.time) < now ? Theme.faint : Theme.text) {
                             if store.finished(x, on: key) {
                                 Label("했어", systemImage: "checkmark")
-                                    .font(.system(size: 13.5, weight: .semibold))
+                                    .font(.system(size: 13.5 * k, weight: .semibold))
                                     .foregroundStyle(Theme.accent)
                             } else {
                                 Chevron()
@@ -115,6 +118,7 @@ struct HomeView: View {
 }
 
 struct TodoRow: View {
+    @Environment(\.textScale) private var k
     let task: TodoItem
     let dayKey: String
     let onToggle: () -> Void
@@ -136,7 +140,7 @@ struct TodoRow: View {
 
             Button(action: onToggle) {
                 Text(done ? "완료" : "체크")
-                    .font(.system(size: 14.5, weight: .semibold))
+                    .font(.system(size: 14.5 * k, weight: .semibold))
                     .foregroundStyle(done ? Color.white : Theme.pillText)
                     .padding(.horizontal, 16)
                     .frame(height: 36)
