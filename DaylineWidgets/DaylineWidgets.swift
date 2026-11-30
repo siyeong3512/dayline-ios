@@ -52,10 +52,13 @@ struct NextUpLiveActivity: Widget {
                     .frame(maxWidth: .infinity, alignment: .leading)
                 }
                 DynamicIslandExpandedRegion(.trailing) {
+                    // 1시간 넘으면 "1:23:45"로 길어진다. 폭을 정해 두고 한 줄로 줄여 맞춘다
                     Countdown(state: s)
                         .font(.title3.weight(.bold))
                         .foregroundStyle(CardStyle.accent(s))
-                        .frame(maxWidth: 84, alignment: .trailing)
+                        .lineLimit(1)
+                        .minimumScaleFactor(0.6)
+                        .frame(width: s.start.timeIntervalSinceNow >= 3600 ? 92 : 68, alignment: .trailing)
                         .padding(.top, 8)
                 }
                 DynamicIslandExpandedRegion(.bottom) {
@@ -338,19 +341,23 @@ struct Secret<Content: View>: View {
     @ViewBuilder let content: () -> Content
 
     var body: some View {
-        let hide = redaction.contains(.privacy) || dimmed
-        // 글을 지우지 않고 투명하게만 해서 자리를 그대로 둔다 (지우면 카드 높이가 줄어 위아래에 검은 띠가 생긴다)
-        ZStack(alignment: .leading) {
-            content()
-                .privacySensitive()
-                .opacity(hide ? 0 : 1)
-            if hide {
-                Text("···")
-                    .font(.system(size: 15, weight: .heavy))
-                    .foregroundStyle(CardStyle.sub)
-                    .unredacted()
+        Group {
+            if redaction.contains(.privacy) || dimmed {
+                // 원래 문장 자리는 그대로 차지하게 두고(투명) 그 위에 "···"만 얹는다.
+                // 자리를 비우면 카드 높이가 줄어서 위아래에 검은 띠가 생긴다.
+                content()
+                    .opacity(0)
+                    .overlay(alignment: .leading) {
+                        Text("···")
+                            .font(.system(size: 15, weight: .heavy))
+                            .foregroundStyle(CardStyle.sub)
+                            .unredacted()
+                    }
+            } else {
+                content()
             }
         }
+        .privacySensitive()
     }
 }
 
