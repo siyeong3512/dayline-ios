@@ -54,7 +54,7 @@ struct TimetableView: View {
         let key = Day.key(now)
         let list = store.events(on: key, kind: .timetable)
         return VStack(alignment: .leading, spacing: 4) {
-            SectionHeader(title: "오늘 \(Day.names[Day.weekday(now)])요일 수업", trailing: list.isEmpty ? nil : "\(list.count)개")
+            SectionHeader(title: "오늘 \(Day.names[Day.weekday(now)])요일 시간표", trailing: list.isEmpty ? nil : "\(list.count)개")
             if list.isEmpty {
                 EmptyNote(text: "오늘은 수업이 없어요")
             } else {
@@ -62,7 +62,7 @@ struct TimetableView: View {
                     let start = Day.at(key, x.time)
                     let end = start.addingTimeInterval(TimeInterval(x.duration * 60))
                     Button { sheet = .schedule(x, isNew: false) } label: {
-                        ListRow(badge: IconBadge(text: TimeText.short(x.time), bg: Palette.soft(x.color), fg: Palette.strong(x.color)),
+                        ListRow(badge: IconBadge(systemImage: x.category.icon, bg: Palette.soft(x.color), fg: Palette.strong(x.color)),
                                 meta: x.detailLine,
                                 title: x.title,
                                 titleColor: end < now ? Theme.faint : Theme.text) {
@@ -70,7 +70,7 @@ struct TimetableView: View {
                                 Text(TimeText.until(start, from: now))
                                     .font(.system(size: 14.5, weight: .semibold)).foregroundStyle(Theme.accent)
                             } else if end > now {
-                                Text("수업 중").font(.system(size: 14.5, weight: .semibold)).foregroundStyle(Theme.accent)
+                                Text(x.category.during).font(.system(size: 14.5, weight: .semibold)).foregroundStyle(Theme.accent)
                             } else {
                                 Text("끝").font(.system(size: 14.5)).foregroundStyle(Theme.faint)
                             }

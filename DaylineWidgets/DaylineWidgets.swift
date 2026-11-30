@@ -257,7 +257,7 @@ struct NextUpLockScreen: View {
                     .minimumScaleFactor(0.8)
                     .frame(maxWidth: .infinity, alignment: .leading)
                 Button(intent: FinishIntent(key: key)) {
-                    Text("했어")
+                    Text("응")
                         .font(.system(size: 14, weight: .bold))
                         .foregroundStyle(CardStyle.base)
                         .padding(.horizontal, 16)
@@ -266,7 +266,7 @@ struct NextUpLockScreen: View {
                 }
                 .buttonStyle(.plain)
                 Link(destination: extendURL) {
-                    Text("못 했어")
+                    Text("아니")
                         .font(.system(size: 14, weight: .bold))
                         .foregroundStyle(CardStyle.text)
                         .padding(.horizontal, 14)

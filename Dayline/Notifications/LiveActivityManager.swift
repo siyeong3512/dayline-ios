@@ -160,7 +160,7 @@ enum LiveActivityManager {
             itemID: x.id,
             title: x.title,
             place: x.place,
-            kindLabel: x.kind == .timetable ? "시간표" : "약속",
+            kindLabel: x.category.label,
             timeLabel: shownTime,
             colorHex: Palette.hex[min(max(x.color, 0), Palette.hex.count - 1)],
             from: min(Date(), when.addingTimeInterval(-window)),

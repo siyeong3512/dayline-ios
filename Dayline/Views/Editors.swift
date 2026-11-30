@@ -27,7 +27,18 @@ struct ScheduleEditor: View {
         NavigationStack {
             Form {
                 Section {
-                    TextField(isTimetable ? "수업 이름" : "약속 이름", text: $item.title)
+                    Picker("분류", selection: $item.category) {
+                        ForEach(ItemCategory.allCases) { c in
+                            Text(c.label).tag(c)
+                        }
+                    }
+                    .pickerStyle(.segmented)
+                } header: {
+                    Text("분류")
+                }
+
+                Section {
+                    TextField(item.category.label + " 이름", text: $item.title)
                     TextField("장소 (강의실, 카페, 온라인…)", text: $item.place)
                 }
 

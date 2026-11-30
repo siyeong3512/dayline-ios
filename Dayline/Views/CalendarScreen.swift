@@ -255,7 +255,7 @@ struct EventRow: View {
 
     var body: some View {
         Button(action: onTap) {
-            ListRow(badge: IconBadge(text: TimeText.short(item.time), bg: Palette.soft(item.color), fg: Palette.strong(item.color)),
+            ListRow(badge: IconBadge(systemImage: item.category.icon, bg: Palette.soft(item.color), fg: Palette.strong(item.color)),
                     meta: meta,
                     title: item.title) {
                 Chevron()

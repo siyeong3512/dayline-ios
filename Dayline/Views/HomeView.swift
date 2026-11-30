@@ -97,8 +97,8 @@ struct HomeView: View {
             } else {
                 ForEach(list) { x in
                     Button { sheet = .schedule(x, isNew: false) } label: {
-                        ListRow(badge: IconBadge(text: TimeText.short(x.time), bg: Palette.soft(x.color), fg: Palette.strong(x.color)),
-                                meta: (x.kind == .timetable ? "수업 · " : "약속 · ") + TimeText.ampm(x.time) + (x.place.isEmpty ? "" : " · " + x.place),
+                        ListRow(badge: IconBadge(systemImage: x.category.icon, bg: Palette.soft(x.color), fg: Palette.strong(x.color)),
+                                meta: x.category.label + " · " + TimeText.ampm(x.time) + (x.place.isEmpty ? "" : " · " + x.place),
                                 title: x.title,
                                 titleColor: Day.at(key, x.time) < now ? Theme.faint : Theme.text) {
                             if store.finished(x, on: key) {
