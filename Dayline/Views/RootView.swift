@@ -27,6 +27,7 @@ struct RootView: View {
             Group {
                 switch tab {
                 case .home: HomeView(sheet: $sheet)
+                case .activity: ActivityView()
                 case .timetable: TimetableView(sheet: $sheet)
                 case .calendar: CalendarScreen(sheet: $sheet)
                 case .settings: SettingsView()

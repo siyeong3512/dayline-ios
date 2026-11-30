@@ -41,7 +41,7 @@ struct CalendarScreen: View {
     }
 
     private var pageKey: String {
-        mode == .week ? "w" + Day.key(Day.weekStart(Day.date(selected))) : mode.rawValue + selected
+        mode == .week ? "w" + Day.key(Day.week(selected)[0]) : mode.rawValue + selected
     }
 
     // MARK: 머리글
@@ -141,7 +141,7 @@ struct CalendarScreen: View {
         let columns = Array(repeating: GridItem(.flexible(), spacing: 2), count: 7)
         return VStack(spacing: 8) {
             HStack(spacing: 2) {
-                ForEach(Day.mondayFirst, id: \.self) { n in
+                ForEach(0..<7, id: \.self) { n in
                     Text(Day.names[n]).font(.system(size: 12, weight: .medium)).foregroundStyle(Theme.faint)
                         .frame(maxWidth: .infinity)
                 }

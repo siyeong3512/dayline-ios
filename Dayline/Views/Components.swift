@@ -185,11 +185,12 @@ struct EmptyNote: View {
 // MARK: - 하단 탭바 (토스 결: 흰 바, 위쪽만 둥글게, 선택한 탭만 진하게)
 
 enum Tab: String, CaseIterable, Identifiable {
-    case home, timetable, calendar, settings
+    case home, activity, timetable, calendar, settings
     var id: String { rawValue }
     var label: String {
         switch self {
         case .home: return "홈"
+        case .activity: return "액티비티"
         case .timetable: return "시간표"
         case .calendar: return "캘린더"
         case .settings: return "설정"
@@ -198,6 +199,7 @@ enum Tab: String, CaseIterable, Identifiable {
     var icon: String {
         switch self {
         case .home: return "house.fill"
+        case .activity: return "sparkles"
         case .timetable: return "tablecells.fill"
         case .calendar: return "calendar"
         case .settings: return "gearshape.fill"

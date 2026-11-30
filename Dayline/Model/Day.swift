@@ -71,8 +71,10 @@ enum Day {
         add(cal.startOfDay(for: d), -((weekday(d) + 6) % 7))
     }
 
+    /// 캘린더 한 주 (일요일부터)
     static func week(_ key: String) -> [Date] {
-        let s = weekStart(date(key))
+        let d = date(key)
+        let s = add(cal.startOfDay(for: d), -weekday(d))
         return (0..<7).map { add(s, $0) }
     }
 
@@ -82,7 +84,7 @@ enum Day {
 
     static func monthCells(_ key: String) -> [Date] {
         let first = firstOfMonth(date(key))
-        let offset = (weekday(first) + 6) % 7
+        let offset = weekday(first)   // 캘린더는 일요일부터
         let length = cal.range(of: .day, in: .month, for: first)?.count ?? 30
         let total = Int((Double(offset + length) / 7).rounded(.up)) * 7
         return (0..<total).map { add(first, $0 - offset) }

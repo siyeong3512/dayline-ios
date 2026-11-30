@@ -40,21 +40,23 @@ enum ItemKind: String, Codable { case timetable, event }
 
 /// 일정 분야. 반복(시간표)·하루(약속)와 상관없이 고른다 (예: 매주 하는 알바 = 업무)
 enum ItemCategory: String, Codable, CaseIterable, Identifiable {
-    case lecture, appointment, work
+    case lecture, appointment, work, assignment
     var id: String { rawValue }
     var label: String {
         switch self {
         case .lecture: return "수업"
         case .appointment: return "약속"
         case .work: return "업무"
+        case .assignment: return "과제"
         }
     }
-    /// 수업: 펼친 책 / 약속: 마주 앉은 두 사람 / 업무: 서류 가방
+    /// 수업: 펼친 책 / 약속: 마주 앉은 두 사람 / 업무: 서류 가방 / 과제: 연필로 쓰는 종이
     var icon: String {
         switch self {
         case .lecture: return "book.fill"
         case .appointment: return "person.2.fill"
         case .work: return "briefcase.fill"
+        case .assignment: return "doc.text.fill"
         }
     }
     /// 진행 중일 때 목록 오른쪽에 쓰는 말
@@ -63,10 +65,12 @@ enum ItemCategory: String, Codable, CaseIterable, Identifiable {
         case .lecture: return "수업 중"
         case .appointment: return "만나는 중"
         case .work: return "일하는 중"
+        case .assignment: return "하는 중"
         }
     }
     static func defaultFor(kind: ItemKind, id: String) -> ItemCategory {
-        kind == .timetable || id.hasPrefix("cyber-") ? .lecture : .appointment
+        if id.hasPrefix("cyber-") { return .assignment }
+        return kind == .timetable ? .lecture : .appointment
     }
 }
 
@@ -113,6 +117,8 @@ struct ScheduleItem: Identifiable, Codable, Hashable {
         id = try c.decode(String.self, forKey: .id)
         kind = (try? c.decode(ItemKind.self, forKey: .kind)) ?? .timetable
         category = (try? c.decode(ItemCategory.self, forKey: .category)) ?? ItemCategory.defaultFor(kind: kind, id: id)
+        // v1.0.44에서 사이버캠퍼스 일정이 '수업'으로 저장됐던 것을 '과제'로 옮긴다
+        if id.hasPrefix("cyber-"), category == .lecture { category = .assignment }
         title = try c.decode(String.self, forKey: .title)
         place = (try? c.decode(String.self, forKey: .place)) ?? ""
         let d = try c.decode(String.self, forKey: .date)
