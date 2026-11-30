@@ -6,7 +6,11 @@ enum Nag {
     static func line(settings: AppSettings, item: ScheduleItem, minutesBefore n: Int, salt: String = "", card: Bool = false) -> String {
         let tone = settings.effectiveTone
         var pool = templates(settings: settings, tone: tone, minutesBefore: n)
-        if card, tone == .custom, let c = settings.currentCustom?.cardPool(stage: stage(n)), !c.isEmpty { pool = c }
+        if card, tone == .custom, let t = settings.currentCustom {
+            // 카드: 카드 전용 문장(파일 + AI)이 있으면 그걸 쓴다
+            let c = t.cardPool(stage: stage(n)) + AIWriter.lines(for: t, stage: stage(n), card: true)
+            if !c.isEmpty { pool = c }
+        }
         guard !pool.isEmpty else { return "\(ReminderOption.amount(n)) 뒤 시작해요." }
         let seed = "\(item.id)|\(n)|\(tone.rawValue)|\(settings.currentCustom?.name ?? "")" + salt
         let pick = pool[Int(stableHash(seed) % UInt64(pool.count))]
@@ -109,7 +113,9 @@ enum Nag {
         case .plain:
             return ["{left} 뒤 시작해요."]
         case .custom:
-            return settings.currentCustom?.pool(stage: stage) ?? []
+            // 말투 파일 문장 + AI가 같은 말투로 만들어 둔 문장
+            guard let t = settings.currentCustom else { return [] }
+            return t.pool(stage: stage) + AIWriter.lines(for: t, stage: stage, card: false)
         case .gentle:
             return [
                 ["{title}까지 {left} 남았어요. 천천히 준비해요.",

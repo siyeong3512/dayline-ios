@@ -71,6 +71,8 @@ struct RootView: View {
             if newPhase == .active {
                 store.reschedule()
                 Task { await CyberCampus.syncIfNeeded(store: store) }
+                // 하루 지난 말투는 AI 문장을 새로 만들고, 바뀌었으면 알림을 다시 예약
+                Task { if await AIWriter.refreshIfNeeded(settings: store.settings) { store.reschedule() } }
             }
             if newPhase == .background { CyberCampus.scheduleBackground() }
         }

@@ -56,6 +56,7 @@ struct SettingsView: View {
                 todoCheckSection
                 liveActivitySection
                 CyberCampusSection()
+                AISection()
                 toneSection
                 voiceSection
                 Section("화면") {
