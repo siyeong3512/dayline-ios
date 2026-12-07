@@ -68,7 +68,7 @@ struct TimetableView: View {
                                 titleColor: end < now ? Theme.faint : Theme.text) {
                             if start > now {
                                 Text(TimeText.until(start, from: now))
-                                    .font(.system(size: 14.5, weight: .semibold)).foregroundStyle(Theme.accent)
+                                    .font(.system(size: 14.5, weight: .semibold)).monospacedDigit().foregroundStyle(Theme.sub)
                             } else if end > now {
                                 Text(x.category.during).font(.system(size: 14.5, weight: .semibold)).foregroundStyle(Theme.accent)
                             } else {
@@ -157,7 +157,7 @@ struct TimetableView: View {
         .padding(6)
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
         .foregroundStyle(Palette.strong(s.item.color))
-        .background(RoundedRectangle(cornerRadius: 9, style: .continuous).fill(Palette.solid(s.item.color)))
+        .background(RoundedRectangle(cornerRadius: Theme.inner - 4, style: .continuous).fill(Palette.solid(s.item.color)))
         .contentShape(Rectangle())
         .onTapGesture { sheet = .schedule(s.item, isNew: false) }
         .accessibilityElement(children: .combine)

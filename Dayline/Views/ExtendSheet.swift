@@ -45,7 +45,7 @@ struct ExtendSheet: View {
                             .font(.system(size: 16.5, weight: .bold))
                             .foregroundStyle(Theme.accentStrong)
                             .frame(maxWidth: .infinity, minHeight: 54)
-                            .background(RoundedRectangle(cornerRadius: 16, style: .continuous).fill(Theme.accentSoft))
+                            .background(RoundedRectangle(cornerRadius: Theme.inner, style: .continuous).fill(Theme.accentSoft))
                     }
                     .buttonStyle(PressStyle())
                 }

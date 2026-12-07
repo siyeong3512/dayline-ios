@@ -38,16 +38,28 @@ enum Theme {
     /// 섹션 사이 두꺼운 띠, 회색 바탕
     static let band = Color.dynamic("F2F4F6", "1A1B1F")
     static let text = Color.dynamic("191F28", "F2F3F5")
-    static let sub = Color.dynamic("6B7684", "A3A9B3")
-    static let faint = Color.dynamic("8B95A1", "8B919B")
-    static let line = Color.dynamic("F2F4F6", "24262B")
+    static let sub = Color.dynamic("6B7684", "B0B6BF")
+    static let faint = Color.dynamic("8B95A1", "9EA4AE")
+    static let line = Color.dynamic("F2F4F6", "2C2E34")
     static let accent = Color.dynamic("7B5CE6", "9D85F2")
     static let accentStrong = Color.dynamic("5B3FC4", "C9BBFF")
     static let accentSoft = Color.dynamic("F1ECFF", "2B2547")
     static let pill = Color.dynamic("F2F4F6", "2A2C32")
-    static let pillText = Color.dynamic("4E5968", "C9CCD3")
-    static let tabIdle = Color.dynamic("B0B8C1", "6B707B")
+    static let pillText = Color.dynamic("4E5968", "D5D8DE")
+    static let tabIdle = Color.dynamic("B0B8C1", "7E838E")
     static let tabBar = Color.dynamic("FFFFFF", "141417")
+
+    /// 모서리 기준 하나. 카드·시트는 radius, 그 안의 버튼·칩·블록은 radius - 안쪽 여백 비율로 맞춘 inner.
+    /// 값 자체는 아티클에 근거 없음 (기준만 근거: 한 값에 모든 곡면을 맞추고 코너 스무딩)
+    static let radius: CGFloat = 20
+    static let inner: CGFloat = 12
+}
+
+/// 모션은 두 가지만: 누르기·선택 같은 짧은 반응은 spring, 값이 차오르는 변화는 감속 곡선.
+/// 곡선 값은 아티클에 근거 없음
+enum Motion {
+    static let quick = Animation.spring(response: 0.28, dampingFraction: 0.82)
+    static let ease = Animation.timingCurve(0.16, 1, 0.3, 1, duration: 0.45)
 }
 
 extension Palette {

@@ -20,7 +20,7 @@ struct ToneLibraryView: View {
                 ForEach(store.settings.toneLibrary) { t in
                     let users = store.toneUsers(t.id)
                     HStack(spacing: 12) {
-                        IconBadge(systemImage: "text.bubble.fill", bg: Theme.accentSoft, fg: Theme.accent, size: 38)
+                        IconBadge(systemImage: "text.bubble.fill", bg: Palette.soft(1), fg: Palette.strong(1), size: 38)
                         VStack(alignment: .leading, spacing: 4) {
                             Text(t.name).font(.system(size: 16.5, weight: .semibold)).foregroundStyle(Theme.text)
                             Text("문장 \(t.count)개" + (users.isEmpty ? "" : " · " + users.joined(separator: ", ") + "에서 쓰는 중"))

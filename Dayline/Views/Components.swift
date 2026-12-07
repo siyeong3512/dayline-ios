@@ -47,7 +47,7 @@ extension View {
         padding(.horizontal, horizontal)
             .padding(.vertical, vertical)
             .frame(maxWidth: .infinity, alignment: .leading)
-            .background(RoundedRectangle(cornerRadius: 22, style: .continuous).fill(Theme.card))
+            .background(RoundedRectangle(cornerRadius: Theme.radius, style: .continuous).fill(Theme.card))
             .padding(.horizontal, 12)
     }
 }
@@ -71,7 +71,7 @@ struct SectionHeader: View {
             Text(title).font(.system(size: 18.5 * k, weight: .bold)).foregroundStyle(Theme.text)
             Spacer()
             if let trailing {
-                Text(trailing).font(.system(size: 14.5 * k, weight: .medium)).foregroundStyle(Theme.faint)
+                Text(trailing).font(.system(size: 14.5 * k, weight: .medium)).monospacedDigit().foregroundStyle(Theme.faint)
             }
         }
     }
@@ -90,7 +90,7 @@ struct SoftButton: View {
                 .foregroundStyle(Theme.accentStrong)
                 .padding(.horizontal, 16)
                 .frame(height: 36)
-                .background(RoundedRectangle(cornerRadius: 12, style: .continuous).fill(Theme.accentSoft))
+                .background(RoundedRectangle(cornerRadius: Theme.inner, style: .continuous).fill(Theme.accentSoft))
         }
         .buttonStyle(PressStyle())
     }
@@ -102,7 +102,7 @@ struct PressStyle: ButtonStyle {
         configuration.label
             .scaleEffect(configuration.isPressed ? 0.96 : 1)
             .opacity(configuration.isPressed ? 0.85 : 1)
-            .animation(.easeOut(duration: 0.12), value: configuration.isPressed)
+            .animation(Motion.quick, value: configuration.isPressed)
     }
 }
 
@@ -148,7 +148,7 @@ struct ListRow<Trailing: View>: View {
         HStack(spacing: 12) {
             badge
             VStack(alignment: .leading, spacing: 4) {
-                Text(meta).font(.system(size: 13.5 * k)).foregroundStyle(Theme.faint).lineLimit(1)
+                Text(meta).font(.system(size: 13.5 * k)).monospacedDigit().foregroundStyle(Theme.faint).lineLimit(1)
                 Text(title)
                     .font(.system(size: 16.5 * k, weight: .semibold))
                     .foregroundStyle(titleColor)
@@ -290,7 +290,7 @@ struct ReminderChips: View {
                         .font(.system(size: 14, weight: .semibold))
                         .frame(maxWidth: .infinity, minHeight: 36)
                         .foregroundStyle(on ? Color.white : Theme.pillText)
-                        .background(RoundedRectangle(cornerRadius: 10, style: .continuous).fill(on ? Theme.accent : Theme.pill))
+                        .background(RoundedRectangle(cornerRadius: Theme.inner, style: .continuous).fill(on ? Theme.accent : Theme.pill))
                 }
                 .buttonStyle(.plain)
             }

@@ -37,7 +37,7 @@ struct RootView: View {
 
             TabBar(selected: barTab) { t in
                 tab = t
-                withAnimation(.easeOut(duration: 0.15)) { barTab = t }
+                withAnimation(Motion.quick) { barTab = t }
             }
         }
         .tint(Theme.accent)

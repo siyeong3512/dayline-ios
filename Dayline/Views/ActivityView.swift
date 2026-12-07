@@ -5,7 +5,7 @@ struct ActivityView: View {
     var body: some View {
         Screen(title: "액티비티") {
             VStack(spacing: 12) {
-                IconBadge(systemImage: "play.rectangle.fill", bg: Theme.accentSoft, fg: Theme.accent, size: 56)
+                IconBadge(systemImage: "play.rectangle.fill", bg: Palette.soft(5), fg: Palette.strong(5), size: 56)
                 Text("취미 기록이 여기 모여요")
                     .font(.system(size: 17.5, weight: .bold))
                     .foregroundStyle(Theme.text)

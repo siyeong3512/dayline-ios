@@ -33,7 +33,7 @@ struct HomeView: View {
                 IconBadge(systemImage: "clock.fill", bg: Theme.accentSoft, fg: Theme.accent, size: 46)
                 VStack(alignment: .leading, spacing: 4) {
                     Text(TimeText.until(next.when, from: now) + (next.item.place.isEmpty ? "" : " · " + next.item.place))
-                        .font(.system(size: 13.5 * k)).foregroundStyle(Theme.faint)
+                        .font(.system(size: 13.5 * k)).monospacedDigit().foregroundStyle(Theme.faint)
                     Text(next.item.title)
                         .font(.system(size: 19.5 * k, weight: .bold)).foregroundStyle(Theme.text)
                         .lineLimit(1)
@@ -43,7 +43,7 @@ struct HomeView: View {
             }
         } else {
             HStack(spacing: 12) {
-                IconBadge(systemImage: "sun.max.fill", bg: Theme.pill, fg: Theme.faint, size: 46)
+                IconBadge(systemImage: "sun.max.fill", bg: Palette.soft(2), fg: Palette.strong(2), size: 46)
                 VStack(alignment: .leading, spacing: 4) {
                     Text("다가오는 일정").font(.system(size: 13.5 * k)).foregroundStyle(Theme.faint)
                     Text("여유로운 하루예요").font(.system(size: 19.5 * k, weight: .bold)).foregroundStyle(Theme.text)
@@ -71,14 +71,14 @@ struct HomeView: View {
                 .frame(height: 4)
                 .padding(.top, 12)
                 .padding(.bottom, 8)
-                .animation(.easeOut(duration: 0.45), value: progress)
+                .animation(Motion.ease, value: progress)
             }
             if tasks.isEmpty {
                 EmptyNote(text: "할 일을 추가하고 하나씩 체크해 보세요")
             } else {
                 ForEach(tasks) { task in
                     TodoRow(task: task, dayKey: key,
-                            onToggle: { withAnimation(.easeOut(duration: 0.2)) { store.toggle(task, on: key) } },
+                            onToggle: { withAnimation(Motion.quick) { store.toggle(task, on: key) } },
                             onEdit: { sheet = .todo(task, isNew: false) })
                 }
             }
@@ -104,7 +104,7 @@ struct HomeView: View {
                             if store.finished(x, on: key) {
                                 Label("했어", systemImage: "checkmark")
                                     .font(.system(size: 13.5 * k, weight: .semibold))
-                                    .foregroundStyle(Theme.accent)
+                                    .foregroundStyle(Theme.faint)
                             } else {
                                 Chevron()
                             }
@@ -141,10 +141,10 @@ struct TodoRow: View {
             Button(action: onToggle) {
                 Text(done ? "완료" : "체크")
                     .font(.system(size: 14.5 * k, weight: .semibold))
-                    .foregroundStyle(done ? Color.white : Theme.pillText)
+                    .foregroundStyle(done ? Theme.faint : Theme.accentStrong)
                     .padding(.horizontal, 16)
                     .frame(height: 36)
-                    .background(RoundedRectangle(cornerRadius: 12, style: .continuous).fill(done ? Theme.accent : Theme.pill))
+                    .background(RoundedRectangle(cornerRadius: Theme.inner, style: .continuous).fill(done ? Theme.pill : Theme.accentSoft))
             }
             .buttonStyle(PressStyle())
             .sensoryFeedback(.success, trigger: done) { _, new in new }
@@ -163,7 +163,7 @@ struct TodoRow: View {
 
     private var badgeBg: Color {
         switch task.cadence {
-        case .daily: return Theme.accentSoft
+        case .daily: return Palette.soft(0)
         case .weekly: return Palette.soft(3)
         case .monthly: return Palette.soft(2)
         }
@@ -171,7 +171,7 @@ struct TodoRow: View {
 
     private var badgeFg: Color {
         switch task.cadence {
-        case .daily: return Theme.accentStrong
+        case .daily: return Palette.strong(0)
         case .weekly: return Palette.strong(3)
         case .monthly: return Palette.strong(2)
         }

@@ -65,7 +65,7 @@ struct CalendarScreen: View {
                     .foregroundStyle(Theme.pillText)
                     .padding(.horizontal, 12)
                     .frame(height: 32)
-                    .background(RoundedRectangle(cornerRadius: 9, style: .continuous).fill(Theme.pill))
+                    .background(RoundedRectangle(cornerRadius: Theme.inner, style: .continuous).fill(Theme.pill))
             }
         }
         .font(.system(size: 16, weight: .semibold))
@@ -79,7 +79,7 @@ struct CalendarScreen: View {
                 let on = modeIndicator == m
                 Button {
                     mode = m
-                    withAnimation(.easeOut(duration: 0.24)) { modeIndicator = m }
+                    withAnimation(Motion.quick) { modeIndicator = m }
                 } label: {
                     Text(m.rawValue)
                         .font(.system(size: 15, weight: on ? .bold : .medium))
@@ -88,7 +88,7 @@ struct CalendarScreen: View {
                         .frame(height: 36)
                         .background {
                             if on {
-                                RoundedRectangle(cornerRadius: 9, style: .continuous)
+                                RoundedRectangle(cornerRadius: Theme.inner - 4, style: .continuous)
                                     .fill(Theme.bg)
                                     .shadow(color: Color.black.opacity(0.06), radius: 3, y: 1)
                                     .matchedGeometryEffect(id: "mode", in: ns)
@@ -100,7 +100,7 @@ struct CalendarScreen: View {
             }
         }
         .padding(4)
-        .background(RoundedRectangle(cornerRadius: 12, style: .continuous).fill(Theme.band))
+        .background(RoundedRectangle(cornerRadius: Theme.inner, style: .continuous).fill(Theme.band))
     }
 
     // MARK: 날짜 줄 / 월간 격자
@@ -118,7 +118,7 @@ struct CalendarScreen: View {
                             .font(.system(size: 12, weight: .medium))
                             .foregroundStyle(on || key == today ? Theme.accent : Theme.faint)
                         Text("\(Day.cal.component(.day, from: d))")
-                            .font(.system(size: 16, weight: .bold))
+                            .font(.system(size: 16, weight: .bold)).monospacedDigit()
                             .foregroundStyle(on ? Color.white : (key == today ? Theme.accent : Theme.text))
                             .frame(width: 40, height: 40)
                             .background(Circle().fill(on ? Theme.accent : Color.clear))
@@ -224,7 +224,7 @@ struct CalendarScreen: View {
                     drag = 0
                     move(dx < 0 ? 1 : -1)
                 } else {
-                    withAnimation(.easeOut(duration: 0.18)) { drag = 0 }
+                    withAnimation(Motion.quick) { drag = 0 }
                 }
             }
     }
@@ -244,7 +244,7 @@ struct CalendarScreen: View {
         guard key != selected else { return }
         direction = key > selected ? 1 : -1
         DispatchQueue.main.async {
-            withAnimation(.easeOut(duration: 0.28)) { selected = key }
+            withAnimation(Motion.quick) { selected = key }
         }
     }
 }
