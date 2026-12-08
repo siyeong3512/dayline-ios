@@ -13,7 +13,7 @@ struct Screen<Content: View>: View {
             VStack(alignment: .leading, spacing: 0) {
                 HStack(alignment: .center) {
                     Text(title)
-                        .font(.system(size: 25.5, weight: .bold))
+                        .font(.system(size: Typo.title, weight: .bold))
                         .foregroundStyle(Theme.text)
                         .lineLimit(1)
                         .minimumScaleFactor(0.8)
@@ -68,10 +68,10 @@ struct SectionHeader: View {
     @Environment(\.textScale) private var k
     var body: some View {
         HStack(alignment: .center) {
-            Text(title).font(.system(size: 18.5 * k, weight: .bold)).foregroundStyle(Theme.text)
+            Text(title).font(.system(size: Typo.heading * k, weight: .bold)).foregroundStyle(Theme.text)
             Spacer()
             if let trailing {
-                Text(trailing).font(.system(size: 14.5 * k, weight: .medium)).monospacedDigit().foregroundStyle(Theme.faint)
+                Text(trailing).font(.system(size: Typo.small * k, weight: .medium)).monospacedDigit().foregroundStyle(Theme.faint)
             }
         }
     }
@@ -86,7 +86,7 @@ struct SoftButton: View {
     var body: some View {
         Button(action: action) {
             Text(title)
-                .font(.system(size: 14.5 * k, weight: .semibold))
+                .font(.system(size: Typo.small * k, weight: .semibold))
                 .foregroundStyle(Theme.accentStrong)
                 .padding(.horizontal, 16)
                 .frame(height: 36)
@@ -122,7 +122,7 @@ struct IconBadge: View {
                 Image(systemName: systemImage).font(.system(size: size * 0.42, weight: .semibold))
             } else if let text {
                 Text(text)
-                    .font(.system(size: (text.count > 2 ? 12.5 : 15) * k, weight: .bold))
+                    .font(.system(size: (text.count > 2 ? Typo.small : Typo.body) * k, weight: .bold))
                     .minimumScaleFactor(0.7)
                     .lineLimit(1)
                     .padding(.horizontal, 4)
@@ -148,9 +148,9 @@ struct ListRow<Trailing: View>: View {
         HStack(spacing: 12) {
             badge
             VStack(alignment: .leading, spacing: 4) {
-                Text(meta).font(.system(size: 13.5 * k)).monospacedDigit().foregroundStyle(Theme.faint).lineLimit(1)
+                Text(meta).font(.system(size: Typo.small * k)).monospacedDigit().foregroundStyle(Theme.faint).lineLimit(1)
                 Text(title)
-                    .font(.system(size: 16.5 * k, weight: .semibold))
+                    .font(.system(size: Typo.body * k, weight: .semibold))
                     .foregroundStyle(titleColor)
                     .strikethrough(strike, color: Theme.faint)
                     .lineLimit(2)
@@ -166,7 +166,7 @@ struct ListRow<Trailing: View>: View {
 struct Chevron: View {
     var body: some View {
         Image(systemName: "chevron.right")
-            .font(.system(size: 14, weight: .semibold))
+            .font(.system(size: Typo.small, weight: .semibold))
             .foregroundStyle(Theme.tabIdle)
     }
 }
@@ -176,7 +176,7 @@ struct EmptyNote: View {
     @Environment(\.textScale) private var k
     var body: some View {
         Text(text)
-            .font(.system(size: 14.5 * k))
+            .font(.system(size: Typo.small * k))
             .foregroundStyle(Theme.faint)
             .padding(.vertical, 12)
     }
@@ -221,7 +221,7 @@ struct TabBar: View {
                 } label: {
                     VStack(spacing: 4) {
                         Image(systemName: t.icon).font(.system(size: 21, weight: .semibold))
-                        Text(t.label).font(.system(size: 11, weight: on ? .bold : .medium))
+                        Text(t.label).font(.system(size: Typo.compact, weight: on ? .bold : .medium))
                     }
                     .frame(maxWidth: .infinity)
                     .frame(height: 52)
@@ -264,7 +264,7 @@ struct WeekdayPicker: View {
                     if on { selection.removeAll { $0 == d } } else { selection.append(d); selection.sort() }
                 } label: {
                     Text(Day.names[d])
-                        .font(.system(size: 15, weight: .semibold))
+                        .font(.system(size: Typo.body, weight: .semibold))
                         .frame(maxWidth: .infinity, minHeight: 38)
                         .foregroundStyle(on ? Color.white : Theme.pillText)
                         .background(Circle().fill(on ? Theme.accent : Theme.pill))
@@ -287,7 +287,7 @@ struct ReminderChips: View {
                     if on { selection.removeAll { $0 == n } } else { selection.append(n); selection.sort() }
                 } label: {
                     Text(ReminderOption.label(n))
-                        .font(.system(size: 14, weight: .semibold))
+                        .font(.system(size: Typo.small, weight: .semibold))
                         .frame(maxWidth: .infinity, minHeight: 36)
                         .foregroundStyle(on ? Color.white : Theme.pillText)
                         .background(RoundedRectangle(cornerRadius: Theme.inner, style: .continuous).fill(on ? Theme.accent : Theme.pill))

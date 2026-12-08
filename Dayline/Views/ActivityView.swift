@@ -7,10 +7,10 @@ struct ActivityView: View {
             VStack(spacing: 12) {
                 IconBadge(systemImage: "play.rectangle.fill", bg: Palette.soft(5), fg: Palette.strong(5), size: 56)
                 Text("취미 기록이 여기 모여요")
-                    .font(.system(size: 17.5, weight: .bold))
+                    .font(.system(size: Typo.heading, weight: .bold))
                     .foregroundStyle(Theme.text)
                 Text("요리, 공부처럼 꾸준히 하는 일을 곧 기록할 수 있어요")
-                    .font(.system(size: 14))
+                    .font(.system(size: Typo.small))
                     .foregroundStyle(Theme.faint)
                     .multilineTextAlignment(.center)
             }

@@ -28,10 +28,10 @@ struct ExtendSheet: View {
         let item = store.items.first { $0.id == request.itemID }
         VStack(alignment: .leading, spacing: 0) {
             Text("얼마나 더 필요해?")
-                .font(.system(size: 22.5, weight: .bold))
+                .font(.system(size: Typo.display, weight: .bold))
                 .foregroundStyle(Theme.text)
             Text((item?.title ?? "일정") + " · 연장하면 그 시간에 다시 물어볼게요")
-                .font(.system(size: 14.5))
+                .font(.system(size: Typo.small))
                 .foregroundStyle(Theme.sub)
                 .padding(.top, 8)
 
@@ -42,7 +42,7 @@ struct ExtendSheet: View {
                         dismiss()
                     } label: {
                         Text(ReminderOption.amount(m) + " 더")
-                            .font(.system(size: 16.5, weight: .bold))
+                            .font(.system(size: Typo.body, weight: .bold))
                             .foregroundStyle(Theme.accentStrong)
                             .frame(maxWidth: .infinity, minHeight: 54)
                             .background(RoundedRectangle(cornerRadius: Theme.inner, style: .continuous).fill(Theme.accentSoft))
@@ -57,7 +57,7 @@ struct ExtendSheet: View {
                 dismiss()
             } label: {
                 Text("오늘은 그만할래")
-                    .font(.system(size: 15, weight: .semibold))
+                    .font(.system(size: Typo.body, weight: .semibold))
                     .foregroundStyle(Theme.sub)
                     .frame(maxWidth: .infinity, minHeight: 48)
             }

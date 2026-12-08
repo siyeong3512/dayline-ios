@@ -17,12 +17,12 @@ struct PeopleView: View {
                     HStack(spacing: 12) {
                         IconBadge(systemImage: "calendar", bg: Theme.pill, fg: Theme.faint, size: 44)
                         VStack(alignment: .leading, spacing: 2) {
-                            Text("없음").font(.system(size: 17, weight: .bold)).foregroundStyle(Theme.text)
-                            Text("알림 제목이 일정 이름으로 떠요").font(.system(size: 13)).foregroundStyle(Theme.faint)
+                            Text("없음").font(.system(size: Typo.heading, weight: .bold)).foregroundStyle(Theme.text)
+                            Text("알림 제목이 일정 이름으로 떠요").font(.system(size: Typo.small)).foregroundStyle(Theme.faint)
                         }
                         Spacer()
                         if store.settings.activePersonID == nil {
-                            Image(systemName: "checkmark").font(.system(size: 16, weight: .bold)).foregroundStyle(Theme.accent)
+                            Image(systemName: "checkmark").font(.system(size: Typo.body, weight: .bold)).foregroundStyle(Theme.accent)
                         }
                     }
                     .contentShape(Rectangle())
@@ -38,13 +38,13 @@ struct PeopleView: View {
                                 AvatarView(personID: p.id, version: store.avatarVersion, size: 44)
                                     .overlay(Circle().strokeBorder(Color(hex: p.colorHex ?? PersonColor.defaultHex), lineWidth: 2.5))
                                 VStack(alignment: .leading, spacing: 2) {
-                                    Text(p.name).font(.system(size: 17, weight: .bold)).foregroundStyle(Theme.text)
+                                    Text(p.name).font(.system(size: Typo.heading, weight: .bold)).foregroundStyle(Theme.text)
                                     Text("말투: " + PersonToneView.label(p, settings: store.settings))
-                                        .font(.system(size: 13)).foregroundStyle(Theme.faint)
+                                        .font(.system(size: Typo.small)).foregroundStyle(Theme.faint)
                                 }
                                 Spacer()
                                 if store.settings.activePersonID == p.id {
-                                    Image(systemName: "checkmark").font(.system(size: 16, weight: .bold)).foregroundStyle(Theme.accent)
+                                    Image(systemName: "checkmark").font(.system(size: Typo.body, weight: .bold)).foregroundStyle(Theme.accent)
                                 }
                             }
                             .contentShape(Rectangle())
@@ -54,7 +54,7 @@ struct PeopleView: View {
                             isNew = false
                             editing = p
                         }
-                        .font(.system(size: 14, weight: .bold))
+                        .font(.system(size: Typo.small, weight: .bold))
                         .foregroundStyle(Theme.pillText)
                         .buttonStyle(.borderless)
                     }
@@ -69,7 +69,7 @@ struct PeopleView: View {
                     editing = Person(name: "")
                 } label: {
                     Label("사람 추가", systemImage: "plus")
-                        .font(.system(size: 16, weight: .bold))
+                        .font(.system(size: Typo.body, weight: .bold))
                         .foregroundStyle(Theme.accent)
                 }
             }
@@ -307,7 +307,7 @@ struct PersonToneView: View {
                 }
                 Spacer()
                 if person.tone == t {
-                    Image(systemName: "checkmark").font(.system(size: 15, weight: .bold)).foregroundStyle(Theme.accent)
+                    Image(systemName: "checkmark").font(.system(size: Typo.body, weight: .bold)).foregroundStyle(Theme.accent)
                 }
             }
             .contentShape(Rectangle())
@@ -328,7 +328,7 @@ struct PersonToneView: View {
                 }
                 Spacer()
                 if on {
-                    Image(systemName: "checkmark").font(.system(size: 15, weight: .bold)).foregroundStyle(Theme.accent)
+                    Image(systemName: "checkmark").font(.system(size: Typo.body, weight: .bold)).foregroundStyle(Theme.accent)
                 }
             }
             .contentShape(Rectangle())
@@ -373,7 +373,7 @@ struct PersonColorGrid: View {
                             .frame(height: 30)
                             .overlay {
                                 if current == c.hex {
-                                    Image(systemName: "checkmark").font(.system(size: 12, weight: .bold)).foregroundStyle(.white)
+                                    Image(systemName: "checkmark").font(.system(size: Typo.small, weight: .bold)).foregroundStyle(.white)
                                 }
                             }
                             .overlay(Circle().strokeBorder(Theme.text.opacity(current == c.hex ? 0.35 : 0), lineWidth: 2).padding(-3))
@@ -383,7 +383,7 @@ struct PersonColorGrid: View {
                 }
             }
             Text(PersonColor.all.first { $0.hex == current }?.name ?? "")
-                .font(.system(size: 13.5, weight: .medium))
+                .font(.system(size: Typo.small, weight: .medium))
                 .foregroundStyle(Theme.faint)
         }
         .padding(.vertical, 8)

@@ -156,7 +156,7 @@ struct ScheduleItem: Identifiable, Codable, Hashable {
     var detailLine: String {
         var s = time
         if kind == .timetable {
-            s += " – " + (end >= 1440 && end % 1440 == 0 ? "24:00" : Day.clock(end))
+            s += "~" + (end >= 1440 && end % 1440 == 0 ? "24:00" : Day.clock(end))
             if end > 1440 { s += " (다음 날)" }
         }
         if !place.isEmpty { s += " · " + place }

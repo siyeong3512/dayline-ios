@@ -49,7 +49,7 @@ struct CalendarScreen: View {
     private var controls: some View {
         HStack(spacing: 8) {
             Text(Day.format(Day.date(selected), "y년"))
-                .font(.system(size: 15)).foregroundStyle(Theme.sub)
+                .font(.system(size: Typo.body)).foregroundStyle(Theme.sub)
             Spacer()
             Button { move(-1) } label: {
                 Image(systemName: "chevron.left").frame(width: 36, height: 36)
@@ -61,14 +61,14 @@ struct CalendarScreen: View {
             .accessibilityLabel("다음 기간")
             Button { select(Day.today) } label: {
                 Text("오늘")
-                    .font(.system(size: 14, weight: .bold))
+                    .font(.system(size: Typo.small, weight: .bold))
                     .foregroundStyle(Theme.pillText)
                     .padding(.horizontal, 12)
                     .frame(height: 32)
                     .background(RoundedRectangle(cornerRadius: Theme.inner, style: .continuous).fill(Theme.pill))
             }
         }
-        .font(.system(size: 16, weight: .semibold))
+        .font(.system(size: Typo.body, weight: .semibold))
         .foregroundStyle(Theme.sub)
         .buttonStyle(.plain)
     }
@@ -82,7 +82,7 @@ struct CalendarScreen: View {
                     withAnimation(Motion.quick) { modeIndicator = m }
                 } label: {
                     Text(m.rawValue)
-                        .font(.system(size: 15, weight: on ? .bold : .medium))
+                        .font(.system(size: Typo.body, weight: on ? .bold : .medium))
                         .foregroundStyle(on ? Theme.text : Theme.sub)
                         .frame(maxWidth: .infinity)
                         .frame(height: 36)
@@ -115,10 +115,10 @@ struct CalendarScreen: View {
                 Button { select(key) } label: {
                     VStack(spacing: 8) {
                         Text(Day.names[Day.weekday(d)])
-                            .font(.system(size: 12, weight: .medium))
+                            .font(.system(size: Typo.small, weight: .medium))
                             .foregroundStyle(on || key == today ? Theme.accent : Theme.faint)
                         Text("\(Day.cal.component(.day, from: d))")
-                            .font(.system(size: 16, weight: .bold)).monospacedDigit()
+                            .font(.system(size: Typo.body, weight: .bold)).monospacedDigit()
                             .foregroundStyle(on ? Color.white : (key == today ? Theme.accent : Theme.text))
                             .frame(width: 40, height: 40)
                             .background(Circle().fill(on ? Theme.accent : Color.clear))
@@ -142,7 +142,7 @@ struct CalendarScreen: View {
         return VStack(spacing: 8) {
             HStack(spacing: 2) {
                 ForEach(0..<7, id: \.self) { n in
-                    Text(Day.names[n]).font(.system(size: 12, weight: .medium)).foregroundStyle(Theme.faint)
+                    Text(Day.names[n]).font(.system(size: Typo.small, weight: .medium)).foregroundStyle(Theme.faint)
                         .frame(maxWidth: .infinity)
                 }
             }
@@ -154,7 +154,7 @@ struct CalendarScreen: View {
                     Button { select(key) } label: {
                         VStack(spacing: 4) {
                             Text("\(Day.cal.component(.day, from: d))")
-                                .font(.system(size: 15, weight: key == today || on ? .bold : .medium))
+                                .font(.system(size: Typo.body, weight: key == today || on ? .bold : .medium))
                                 .foregroundStyle(on ? Color.white : (key == today ? Theme.accent : Theme.text))
                                 .frame(width: 34, height: 34)
                                 .background(Circle().fill(on ? Theme.accent : Color.clear))
@@ -191,7 +191,7 @@ struct CalendarScreen: View {
                     let list = store.events(on: key)
                     if !list.isEmpty {
                         Text(Day.format(d, "MMMMdEEEE"))
-                            .font(.system(size: 14, weight: .medium)).foregroundStyle(Theme.faint)
+                            .font(.system(size: Typo.small, weight: .medium)).foregroundStyle(Theme.faint)
                             .padding(.top, 12)
                         ForEach(list) { x in EventRow(item: x) { sheet = .schedule(x, isNew: false) } }
                     }

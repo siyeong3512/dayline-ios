@@ -22,9 +22,9 @@ struct ToneLibraryView: View {
                     HStack(spacing: 12) {
                         IconBadge(systemImage: "text.bubble.fill", bg: Palette.soft(1), fg: Palette.strong(1), size: 38)
                         VStack(alignment: .leading, spacing: 4) {
-                            Text(t.name).font(.system(size: 16.5, weight: .semibold)).foregroundStyle(Theme.text)
+                            Text(t.name).font(.system(size: Typo.body, weight: .semibold)).foregroundStyle(Theme.text)
                             Text("문장 \(t.count)개" + (users.isEmpty ? "" : " · " + users.joined(separator: ", ") + "에서 쓰는 중"))
-                                .font(.system(size: 13)).foregroundStyle(Theme.faint)
+                                .font(.system(size: Typo.small)).foregroundStyle(Theme.faint)
                                 .lineLimit(1)
                         }
                         Spacer()
@@ -36,7 +36,7 @@ struct ToneLibraryView: View {
                             Button("삭제", systemImage: "trash", role: .destructive) { deleting = t }
                         } label: {
                             Image(systemName: "ellipsis")
-                                .font(.system(size: 16, weight: .semibold))
+                                .font(.system(size: Typo.body, weight: .semibold))
                                 .foregroundStyle(Theme.faint)
                                 .frame(width: 32, height: 32)
                         }

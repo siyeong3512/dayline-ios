@@ -32,7 +32,7 @@ struct TimetableView: View {
                 VStack(alignment: .leading, spacing: 12) {
                     grid(days: days, from: from, hours: to - from, segs: segs)
                     Text(store.timetable.isEmpty ? "빈칸을 누르면 그 시간에 수업을 추가해요" : "블록을 누르면 수정할 수 있어요")
-                        .font(.system(size: 12.5)).foregroundStyle(Theme.faint)
+                        .font(.system(size: Typo.small)).foregroundStyle(Theme.faint)
                         .padding(.leading, 6)
                 }
                 .card(vertical: 14, horizontal: 10)
@@ -68,11 +68,11 @@ struct TimetableView: View {
                                 titleColor: end < now ? Theme.faint : Theme.text) {
                             if start > now {
                                 Text(TimeText.until(start, from: now))
-                                    .font(.system(size: 14.5, weight: .semibold)).monospacedDigit().foregroundStyle(Theme.sub)
+                                    .font(.system(size: Typo.small, weight: .semibold)).monospacedDigit().foregroundStyle(Theme.sub)
                             } else if end > now {
-                                Text(x.category.during).font(.system(size: 14.5, weight: .semibold)).foregroundStyle(Theme.accent)
+                                Text(x.category.during).font(.system(size: Typo.small, weight: .semibold)).foregroundStyle(Theme.accent)
                             } else {
-                                Text("끝").font(.system(size: 14.5)).foregroundStyle(Theme.faint)
+                                Text("끝").font(.system(size: Typo.small)).foregroundStyle(Theme.faint)
                             }
                         }
                     }
@@ -91,7 +91,7 @@ struct TimetableView: View {
                 Color.clear.frame(width: gutter, height: 30)
                 ForEach(days, id: \.self) { d in
                     Text(Day.names[d])
-                        .font(.system(size: 13.5, weight: d == todayWeekday ? .bold : .medium))
+                        .font(.system(size: Typo.small, weight: d == todayWeekday ? .bold : .medium))
                         .foregroundStyle(d == todayWeekday ? Theme.accent : Theme.faint)
                         .frame(maxWidth: .infinity, minHeight: 30)
                 }
@@ -100,7 +100,7 @@ struct TimetableView: View {
                 VStack(spacing: 0) {
                     ForEach(0..<hours, id: \.self) { i in
                         Text("\(from + i)")
-                            .font(.system(size: 10.5, weight: .medium))
+                            .font(.system(size: Typo.compact, weight: .medium))
                             .foregroundStyle(Theme.faint)
                             .padding(.trailing, 4)
                             .frame(width: gutter, height: unit, alignment: .topTrailing)
@@ -145,13 +145,13 @@ struct TimetableView: View {
     private func block(_ s: Segment) -> some View {
         VStack(alignment: .leading, spacing: 2) {
             Text(s.item.title)
-                .font(.system(size: 11.5, weight: .bold))
+                .font(.system(size: Typo.compact, weight: .bold))
                 .lineLimit(3)
             if !s.item.place.isEmpty {
-                Text(s.item.place).font(.system(size: 10.5, weight: .medium)).lineLimit(1).opacity(0.8)
+                Text(s.item.place).font(.system(size: Typo.compact, weight: .medium)).lineLimit(1).opacity(0.8)
             }
             if s.continued {
-                Text("이어서").font(.system(size: 9)).opacity(0.7)
+                Text("이어서").font(.system(size: Typo.compact)).opacity(0.7)
             }
         }
         .padding(6)
